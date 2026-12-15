@@ -1,0 +1,19 @@
+Question 1 (XSS Vulnerability): 
+Explain why the following code is dangerous and write the correction.
+echo '<div>Selamat kembali, ' . $_GET['user'] . '</div>';
+ANSWER : The code prints $_GET['user'] straight to the page without filtering it. 
+         An attacker can send ?user=<script>...</script>, and the browser will run that script as if it were part of the real site. 
+        This is an XSS attack, and it can steal a user's cookies or session.
+CORRECTION : echo '<div>Selamat kembali, '
+            . htmlspecialchars($_GET['user'] ?? '', ENT_QUOTES, 'UTF-8')
+            . '</div>';
+
+Question 2 (Cryptography): 
+What is the difference between password_hash() and two-way encryption? Why must passwords use one-way hashing?
+ANSWER : password_hash() is one-way and can't be reversed, while two-way encryption can be decrypted with a key. 
+         Passwords must be one-way so a leaked database doesn't reveal the real passwords.
+
+Question 3 (Cookie Security):
+Describe the difference between an ordinary cookie and a cookie with the HttpOnly and Secure flags.
+ANSWER : An ordinary cookie can be read by JavaScript and sent over HTTP. HttpOnly stops JavaScript from reading it, 
+         and Secure makes it send only over HTTPS.
